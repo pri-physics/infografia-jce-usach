@@ -250,7 +250,7 @@ col1, col2, col3 = st.columns(3)
 
 with col1:
     pct_alza = ((44 / int(codigo_jornada)) - 1) * 100
-    texto_alza = f"+{pct_alza:.1f}% mecánico en parciales" if pct_alza > 0 else "Base de referencia (0.0%)"
+    texto_alza = f"+{pct_alza:.1f}% por ajuste de fórmula (sin sumar horas)" if pct_alza > 0 else "Base de referencia (0.0%)"
     st.markdown(f"""
     <div class="kpi-card">
         <span style="color:#00A499; font-weight:700; font-size:1.0rem; text-transform:uppercase;">01. Foco del Impacto ({codigo_jornada} hrs)</span>
@@ -259,7 +259,7 @@ with col1:
             Cada contrato parcial (0.05 a 0.6 JCE) sube un <b>{pct_alza:.1f}%</b> su equivalencia al reducir el divisor horario de 44h a {codigo_jornada}h.
         </p>
         <div style="font-size:0.78rem; color:#00A499; font-weight:700; border-top:1px solid #F1F5F9; padding-top:0.5rem;">
-            Efecto unitario: {texto_alza}
+            Alza por contrato: {texto_alza}
         </div>
     </div>
     """, unsafe_allow_html=True)
