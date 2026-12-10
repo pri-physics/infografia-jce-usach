@@ -36,7 +36,7 @@ def verificar_acceso():
     with col_centro:
         st.markdown("### 🔒 Acceso Restringido — USACH")
         st.caption("Informe Preliminar JCE • Unidad de Estudios y Datos")
-        clave_ingresada = st.text_input("Ingrese la clave de acceso para jefaturas:", type="password")
+        clave_ingresada = st.text_input("Ingrese la clave de acceso:", type="password")
         if st.button("Ingresar", use_container_width=True, type="primary"):
             if clave_ingresada == clave_correcta:
                 st.session_state["autenticado"] = True
