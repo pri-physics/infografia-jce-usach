@@ -189,7 +189,14 @@ with st.sidebar:
             label="Descargar Informe (PDF)",
             data=pdf_bytes,
             file_name=nombre_pdf,
-            mime="
+            st.download_button(
+            label="Descargar Informe (PDF)",
+            data=pdf_bytes,
+            file_name=nombre_pdf,
+            mime="application/pdf",
+            use_container_width=True,
+            type="primary"
+        )
 
 # ==============================================================================
 # 4. ENCABEZADO EJECUTIVO
