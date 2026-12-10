@@ -17,7 +17,8 @@ st.set_page_config(
     page_title="Infografía Ejecutiva JCE - USACH",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded")
+    initial_sidebar_state="expanded"
+)
 
 # ==============================================================================
 # CONTROL DE ACCESO MEDIANTE CONTRASEÑA (STREAMLIT SECRETS)
@@ -103,10 +104,10 @@ def cargar_datos():
         "Año": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
         "44 hrs": [20.246, 19.277, 19.093, 20.014, 20.609, 18.661, 19.174, 17.250, 16.427, 16.691, 16.859],
         "42 hrs": [19.837, 18.884, 18.703, 19.627, 20.179, 18.251, 18.731, 16.860, 16.061, 16.335, 16.499],
-        "40 hrs": [19.409, 18.472, 18.295, 19.219, 19.726, 17.820, 18.267, 16.451, 15.678, 15.960, 16.121],})
+        "40 hrs": [19.409, 18.472, 18.295, 19.219, 19.726, 17.820, 18.267, 16.451, 15.678, 15.960, 16.121],
+    })
 
-    
-    # Figura 2: Curvas de Densidad de Probabilidad (PDF) - 2026
+    # Figura 2: Curvas de Densidad de Probabilidad (PDF) Corte 2026
     x_jce = np.linspace(0.0, 1.0, 100)
     # Aproximación paramétrica fiel a las curvas bimodales del informe
     def generar_pdf(escala_parcial, pico_ped, pico_cron):
@@ -125,9 +126,9 @@ def cargar_datos():
         "JCE": x_jce,
         "44_ped": pdf_44_ped, "44_cron": pdf_44_cron,
         "42_ped": pdf_42_ped, "42_cron": pdf_42_cron,
-        "40_ped": pdf_40_ped, "40_cron": pdf_40_cron,})
+        "40_ped": pdf_40_ped, "40_cron": pdf_40_cron,
+    })
 
-    
     # Figura 3: Medianas interanuales 2023-2026 (Horas Pedagógicas vs Cronológicas)
     df_medianas = pd.DataFrame({
         "Año": ["2023", "2024", "2025", "2026"] * 6,
@@ -141,17 +142,17 @@ def cargar_datos():
             # Cronológicas
             0.180, 0.181, 0.181, 0.181,  # 44h
             0.189, 0.190, 0.190, 0.190,  # 42h
-            0.198, 0.199, 0.200, 0.200,  # 40h]})
+            0.198, 0.199, 0.200, 0.200,  # 40h
+        ]
+    })
 
     return df_matricula, df_densidad, df_medianas
 
 df_matricula, df_densidad, df_medianas = cargar_datos()
 
-
 # ==============================================================================
 # 3. BARRA LATERAL (CONTROLES INTERACTIVOS PARA JEFATURAS)
 # ==============================================================================
-
 with st.sidebar:
     # --- ÍCONO DE DOCUMENTO Y BOTÓN DE DESCARGA DEL INFORME PDF ---
     st.markdown("""
@@ -176,7 +177,8 @@ with st.sidebar:
 
     nombre_pdf = (
         "Impacto de la reducción de la jornada laboral de 44 a 42 horas semanales "
-        "en las Jornadas Completas Equivalentes del Personal Académico - USACH.pdf")
+        "en las Jornadas Completas Equivalentes del Personal Académico - USACH.pdf"
+    )
     try:
         with open(nombre_pdf, "rb") as pdf_file:
             pdf_bytes = pdf_file.read()
@@ -186,7 +188,8 @@ with st.sidebar:
             file_name=nombre_pdf,
             mime="application/pdf",
             use_container_width=True,
-            type="primary")
+            type="primary"
+        )
     except FileNotFoundError:
         st.warning("⚠️ Sube el archivo PDF al repositorio en GitHub para activar este botón.")
 
@@ -198,19 +201,22 @@ with st.sidebar:
     jornada_sel = st.radio(
         "Jornada Laboral Semanal:",
         options=["44 hrs (Base Histórica)", "42 hrs (Tramo Intermedio)", "40 hrs (Horizonte Ley 21.561)"],
-        index=1)
+        index=1
+    )
     codigo_jornada = jornada_sel.split(" ")[0]
 
     criterio_sel = st.selectbox(
         "Criterio Contable Prof. por Hora:",
         options=["Comparar Ambos Criterios", "Solo Horas Pedagógicas", "Solo Horas Cronológicas"],
-        index=0)
+        index=0
+    )
 
     st.divider()
     st.markdown("#### 📌 Resumen Metodológico")
     st.info(
         "El ajuste entre horas pedagógicas y cronológicas se aplica **exclusivamente** "
-        "a los contratos por hora. Los contratos de jornada completa (JCE = 1) permanecen fijos.")
+        "a los contratos por hora. Los contratos de jornada completa (JCE = 1) permanecen fijos."
+    )
     st.caption("Fuente: Unidad de Estudios y Datos • Prorrectoría USACH (Dic 2026)")
 
 
