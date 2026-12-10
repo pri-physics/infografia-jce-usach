@@ -158,21 +158,15 @@ with st.sidebar:
     st.markdown("""
     <div style="text-align: center; padding: 0.5rem 0 0.75rem 0;">
         <svg width="78" height="78" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Hoja trasera -->
             <rect x="24" y="16" width="60" height="76" rx="7" fill="#A5B8C8" stroke="#0F172A" stroke-width="4.5"/>
-            <!-- Hoja delantera amarilla -->
             <path d="M14 21L27 8H66C70.4183 8 74 11.5817 74 16V76C74 80.4183 70.4183 84 66 84H22C17.5817 84 14 80.4183 14 76V21Z" fill="#FCD166" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
-            <!-- Esquina doblada -->
             <path d="M14 21H27V8L14 21Z" fill="#638399" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
-            <!-- Líneas de texto -->
             <line x1="36" y1="18" x2="62" y2="18" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
             <line x1="25" y1="34" x2="50" y2="34" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
             <line x1="25" y1="48" x2="48" y2="48" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
             <line x1="25" y1="62" x2="48" y2="62" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
             <line x1="25" y1="74" x2="52" y2="74" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- Círculo verde de descarga -->
             <circle cx="72" cy="54" r="22" fill="#9AE19D" stroke="#0F172A" stroke-width="4.5"/>
-            <!-- Flecha blanca hacia abajo -->
             <path d="M68 42H76V54H83L72 67L61 54H68V42Z" fill="#F1F5F9" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
         </svg>
         <div style="font-size: 0.85rem; font-weight: 700; color: #0F172A; margin-top: 0.35rem;">
@@ -181,7 +175,10 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-    nombre_pdf = "Impacto de la reducción de la jornada laboral de 44 a 42 horas semanales en las Jornadas Completas Equivalentes del Personal Académico - USACH.pdf"
+    nombre_pdf = (
+        "Impacto de la reducción de la jornada laboral de 44 a 42 horas semanales "
+        "en las Jornadas Completas Equivalentes del Personal Académico - USACH.pdf"
+    )
     try:
         with open(nombre_pdf, "rb") as pdf_file:
             pdf_bytes = pdf_file.read()
@@ -189,14 +186,39 @@ with st.sidebar:
             label="Descargar Informe (PDF)",
             data=pdf_bytes,
             file_name=nombre_pdf,
-            st.download_button(
-            label="Descargar Informe (PDF)",
-            data=pdf_bytes,
-            file_name=nombre_pdf,
             mime="application/pdf",
             use_container_width=True,
             type="primary"
         )
+    except FileNotFoundError:
+        st.warning("⚠️ Sube el archivo PDF al repositorio en GitHub para activar este botón.")
+
+    st.divider()
+
+    st.markdown("### 🎛️ Simulador de Escenarios")
+    st.caption("Seleccione los parámetros para evaluar el impacto en tiempo real:")
+
+    jornada_sel = st.radio(
+        "Jornada Laboral Semanal:",
+        options=["44 hrs (Base Histórica)", "42 hrs (Tramo Intermedio)", "40 hrs (Horizonte Ley 21.561)"],
+        index=1
+    )
+    codigo_jornada = jornada_sel.split(" ")[0]
+
+    criterio_sel = st.selectbox(
+        "Criterio Contable Prof. por Hora:",
+        options=["Comparar Ambos Criterios", "Solo Horas Pedagógicas", "Solo Horas Cronológicas"],
+        index=0
+    )
+
+    st.divider()
+    st.markdown("#### 📌 Resumen Metodológico")
+    st.info(
+        "El ajuste entre horas pedagógicas y cronológicas se aplica **exclusivamente** "
+        "a los contratos por hora. Los contratos de jornada completa (JCE = 1) permanecen fijos."
+    )
+    st.caption("Fuente: Unidad de Estudios y Datos • Prorrectoría USACH (Dic 2026)")
+
 
 # ==============================================================================
 # 4. ENCABEZADO EJECUTIVO
