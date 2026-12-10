@@ -211,8 +211,8 @@ with col1:
     texto_alza = f"+{pct_alza:.1f}% mecánico en parciales" if pct_alza > 0 else "Base de referencia (0.0%)"
     st.markdown(f"""
     <div class="kpi-card">
-        <span style="color:#00A499; font-weight:700; font-size:0.75rem; text-transform:uppercase;">01. Foco del Impacto ({codigo_jornada} hrs)</span>
-        <h3 style="margin:0.3rem 0; font-size:1.8rem; color:#0F172A;">Alza concentrada en Prof. por Hora</h3>
+        <span style="color:#00A499; font-weight:700; font-size:1.0rem; text-transform:uppercase;">01. Foco del Impacto ({codigo_jornada} hrs)</span>
+        <h3 style="margin:0.3rem 0; font-size:1.5rem; color:#0F172A;">Alza concentrada en Prof. por Hora</h3>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
             Cada contrato parcial (0.05 a 0.6 JCE) sube un <b>{pct_alza:.1f}%</b> su equivalencia al reducir el divisor horario de 44h a {codigo_jornada}h.
         </p>
@@ -225,8 +225,8 @@ with col1:
 with col2:
     st.markdown(f"""
     <div class="kpi-card kpi-card-orange">
-        <span style="color:#EA7600; font-weight:700; font-size:0.75rem; text-transform:uppercase;">02. Criterio Metodológico ({codigo_jornada} hrs)</span>
-        <h3 style="margin:0.3rem 0; font-size:1.8rem; color:#0F172A;">Hora Pedagógica vs. Cronológica</h3>
+        <span style="color:#EA7600; font-weight:700; font-size:1.0rem; text-transform:uppercase;">02. Criterio Metodológico ({codigo_jornada} hrs)</span>
+        <h3 style="margin:0.3rem 0; font-size:1.5rem; color:#0F172A;">Hora Pedagógica vs. Cronológica</h3>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
             La unidad de conversión horaria incide con <b>mayor magnitud</b> en el cálculo agregado de JCE que la propia reducción de la jornada laboral.
         </p>
@@ -241,8 +241,8 @@ with col3:
     texto_delta = f"{delta_tasa:.2f} est/JCE vs 44h" if delta_tasa != 0 else "Escenario Base (0.00)"
     st.markdown(f"""
     <div class="kpi-card kpi-card-blue">
-        <span style="color:#1D4ED8; font-weight:700; font-size:0.75rem; text-transform:uppercase;">03. Indicador AFD (DFL N°4)</span>
-        <h3 style="margin:0.3rem 0; font-size:1.8rem; color:#0F172A;">Matrícula / JCE (2026)</h3>
+        <span style="color:#1D4ED8; font-weight:700; font-size:1.0rem; text-transform:uppercase;">03. Indicador AFD (DFL N°4)</span>
+        <h3 style="margin:0.3rem 0; font-size:1.5rem; color:#0F172A;">Matrícula / JCE (2026)</h3>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
             Razón proyectada en {codigo_jornada} hrs: <b style="font-size:1.1rem; color:#0F172A;">{tasa_actual_2026:.2f}</b> estudiantes/JCE.
         </p>
