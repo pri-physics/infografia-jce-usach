@@ -577,7 +577,7 @@ st.plotly_chart(fig_split, use_container_width=True)
 st.markdown("""
 <div style="background-color:#F8FAFC; border-left:4px solid #00A499; padding:1rem 1.25rem; border-radius:0.5rem; margin-top:-0.5rem; margin-bottom:1rem; border:1px solid #E2E8F0; border-left-width:4px;">
     <div style="font-size:0.82rem; font-weight:700; color:#00A499; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">
-        ¿Qué nos muestra esta matriz? (Lectura Ejecutiva)
+        ¿Qué nos muestra esta matriz? 
     </div>
     <ul style="font-size:0.9rem; color:#334155; margin:0; padding-left:1.2rem; line-height:1.55;">
         <li><b>El criterio de medición pesa 3 veces más que la rebaja horaria:</b> En 2026 (44 hrs), medir con hora pedagógica (<b>0.27 JCE</b>) vs. hora cronológica (<b>0.18 JCE</b>) genera una diferencia de <b>+0.09 JCE</b>, mientras que reducir la jornada de 44h a 40h solo mueve la mediana en <b>+0.03 JCE</b> (de 0.27 a 0.30).</li>
