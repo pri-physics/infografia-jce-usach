@@ -432,8 +432,8 @@ with g_col2:
     st.plotly_chart(fig_pdf, use_container_width=True)
 
 # --- GRÁFICA 3: HEATMAP DOBLE (SPLIT HEATMAP) PEDAGÓGICA VS CRONOLÓGICA (2023-2026) ---
-st.subheader("🔥 Comparación Directa Interanual: Horas Pedagógicas vs. Cronológicas (2023–2026)")
-st.caption("Cada celda compara lado a lado la mediana de JCE según criterio: mitad izquierda en Horas Pedagógicas (azul/teal) vs. mitad derecha en Horas Cronológicas (naranjo/coral).")
+st.subheader("Comparación: Horas Pedagógicas vs. Cronológicas (2023–2026)")
+st.caption("Cada celda compara la mediana de JCE (y su rango intercuartílico entre paréntesis) según criterio: mitad izquierda en Horas Pedagógicas (azul) vs. mitad derecha en Horas Cronológicas (naranjo).")
 
 jornadas_split = ["44 hrs (Base Histórica)", "42 hrs (Tramo Intermedio)", "40 hrs (Horizonte Ley 21.561)"]
 anios_split = ["2023", "2024", "2025", "2026"]
@@ -519,7 +519,7 @@ for i, jor in enumerate(jornadas_split):
             font=dict(size=13, color="#0F172A")
         )
 
-# Trazas invisibles para generar las dos barras de color laterales (como en tu ejemplo)
+# Trazas invisibles para generar las dos barras de color laterales más alargadas
 fig_split.add_trace(go.Scatter(
     x=[None], y=[None], mode="markers",
     marker=dict(
@@ -527,7 +527,7 @@ fig_split.add_trace(go.Scatter(
         cmin=0.27, cmax=0.30, showscale=True,
         colorbar=dict(
             title=dict(text="H. Pedagógica", font=dict(size=12, weight="bold")),
-            x=1.01, len=0.82, thickness=15, tickformat=".2f"
+            x=1.01, y=0.5, len=0.98, thickness=16, tickformat=".2f"
         )
     ),
     showlegend=False
@@ -540,15 +540,15 @@ fig_split.add_trace(go.Scatter(
         cmin=0.18, cmax=0.20, showscale=True,
         colorbar=dict(
             title=dict(text="H. Cronológica", font=dict(size=12, weight="bold")),
-            x=1.10, len=0.82, thickness=15, tickformat=".2f"
+            x=1.11, y=0.5, len=0.98, thickness=16, tickformat=".2f"
         )
     ),
     showlegend=False
 ))
 
 fig_split.update_layout(
-    height=370,
-    margin=dict(l=20, r=135, t=40, b=25),
+    height=410,
+    margin=dict(l=20, r=155, t=45, b=30),
     plot_bgcolor="white",
     paper_bgcolor="white",
     xaxis=dict(
@@ -573,6 +573,18 @@ fig_split.update_layout(
 )
 
 st.plotly_chart(fig_split, use_container_width=True)
+
+st.markdown("""
+<div style="background-color:#F8FAFC; border-left:4px solid #00A499; padding:1rem 1.25rem; border-radius:0.5rem; margin-top:-0.5rem; margin-bottom:1rem; border:1px solid #E2E8F0; border-left-width:4px;">
+    <div style="font-size:0.82rem; font-weight:700; color:#00A499; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">
+        ¿Qué nos muestra esta matriz? (Lectura Ejecutiva)
+    </div>
+    <ul style="font-size:0.9rem; color:#334155; margin:0; padding-left:1.2rem; line-height:1.55;">
+        <li><b>El criterio de medición pesa 3 veces más que la rebaja horaria:</b> En 2026 (44 hrs), medir con hora pedagógica (<b>0.27 JCE</b>) vs. hora cronológica (<b>0.18 JCE</b>) genera una diferencia de <b>+0.09 JCE</b>, mientras que reducir la jornada de 44h a 40h solo mueve la mediana en <b>+0.03 JCE</b> (de 0.27 a 0.30).</li>
+        <li><b>Estabilidad interanual con leve alza en contratos parciales intermedios:</b> Las medianas se mantienen estables entre 2023 y 2026, aunque el límite superior entre paréntesis sube ligeramente en 2025–2026 (ej. de 0.50 a 0.55 en 44h pedagógicas), reflejando mayor concentración de docentes por hora cercanos a media jornada.</li>
+    </ul>
+</div>
+""", unsafe_allow_html=True)
 
 # ==============================================================================
 # 7. HOJA DE RUTA PARA JEFATURAS
