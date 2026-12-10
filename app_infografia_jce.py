@@ -155,7 +155,7 @@ df_matricula, df_densidad, df_medianas = cargar_datos()
 # ==============================================================================
 with st.sidebar:
     # --- BOTÓN DESTACADO DE DESCARGA DEL INFORME PDF ---
-    nombre_pdf = "Informe_JCE_USACH_2026.pdf"  # Asegúrate de que coincida con el nombre en GitHub
+    nombre_pdf = "Impacto de la reducción de la jornada laboral de 44 a 42 horas semanales en las Jornadas Completas Equivalentes del Personal Académico - USACH.pdf"  # Asegúrate de que coincida con el nombre en GitHub
     try:
         with open(nombre_pdf, "rb") as pdf_file:
             pdf_bytes = pdf_file.read()
