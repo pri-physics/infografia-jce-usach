@@ -1,0 +1,358 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Dec 10 13:29:57 2026
+
+@author: USACH
+"""
+
+import streamlit as st
+import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
+import plotly.express as px
+
+# ==============================================================================
+# 1. CONFIGURACIÓN DE PÁGINA Y ESTILOS INSTITUCIONALES (USACH)
+# ==============================================================================
+st.set_page_config(
+    page_title="Infografía Ejecutiva JCE - USACH",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# Inyección de CSS personalizado para estética ejecutiva USACH
+st.markdown("""
+<style>
+    .main {
+        background-color: #F8FAFC;
+    }
+    .header-box {
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #EA7600 180%);
+        padding: 2rem;
+        border-radius: 1rem;
+        color: white;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .header-badge {
+        background-color: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #FDBA74;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 0.75rem;
+    }
+    .kpi-card {
+        background-color: white;
+        padding: 1.25rem;
+        border-radius: 0.85rem;
+        border-top: 4px solid #00A499;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        height: 100%;
+    }
+    .kpi-card-orange { border-top-color: #EA7600; }
+    .kpi-card-blue { border-top-color: #1D4ED8; }
+    .roadmap-box {
+        background-color: #0F172A;
+        color: white;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        margin-top: 1.5rem;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# ==============================================================================
+# 2. DATOS DEL INFORME (UNIDAD DE ESTUDIOS Y DATOS - USACH)
+# ==============================================================================
+@st.cache_data
+def cargar_datos():
+    # Figura 4: Tasa Matrícula Total Pregrado / JCE (2016-2026)
+    df_matricula = pd.DataFrame({
+        "Año": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+        "44 hrs": [20.246, 19.277, 19.093, 20.014, 20.609, 18.661, 19.174, 17.250, 16.427, 16.691, 16.859],
+        "42 hrs": [19.837, 18.884, 18.703, 19.627, 20.179, 18.251, 18.731, 16.860, 16.061, 16.335, 16.499],
+        "40 hrs": [19.409, 18.472, 18.295, 19.219, 19.726, 17.820, 18.267, 16.451, 15.678, 15.960, 16.121],
+    })
+
+    # Figura 2: Curvas de Densidad de Probabilidad (PDF) Corte 2026
+    x_jce = np.linspace(0.0, 1.0, 100)
+    # Aproximación paramétrica fiel a las curvas bimodales del informe
+    def generar_pdf(escala_parcial, pico_ped, pico_cron):
+        ped = pico_ped * np.exp(-((x_jce - (0.14 * escala_parcial)) ** 2) / 0.035) + \
+              0.55 * np.exp(-((x_jce - (0.36 * escala_parcial)) ** 2) / 0.025) + \
+              1.32 * np.exp(-((x_jce - 1.0) ** 2) / 0.008)
+        cron = pico_cron * np.exp(-((x_jce - (0.12 * escala_parcial)) ** 2) / 0.022) + \
+               1.26 * np.exp(-((x_jce - 1.0) ** 2) / 0.008)
+        return ped, cron
+
+    pdf_44_ped, pdf_44_cron = generar_pdf(1.00, 1.95, 2.55)
+    pdf_42_ped, pdf_42_cron = generar_pdf(1.045, 1.88, 2.48)
+    pdf_40_ped, pdf_40_cron = generar_pdf(1.095, 1.82, 2.41)
+
+    df_densidad = pd.DataFrame({
+        "JCE": x_jce,
+        "44_ped": pdf_44_ped, "44_cron": pdf_44_cron,
+        "42_ped": pdf_42_ped, "42_cron": pdf_42_cron,
+        "40_ped": pdf_40_ped, "40_cron": pdf_40_cron,
+    })
+
+    # Figura 3: Medianas interanuales 2023-2026 (Horas Pedagógicas vs Cronológicas)
+    df_medianas = pd.DataFrame({
+        "Año": ["2023", "2024", "2025", "2026"] * 6,
+        "Criterio": (["Horas Pedagógicas"] * 12) + (["Horas Cronológicas"] * 12),
+        "Jornada": (["44 hrs"] * 4 + ["42 hrs"] * 4 + ["40 hrs"] * 4) * 2,
+        "Mediana_JCE": [
+            # Pedagógicas
+            0.270, 0.271, 0.272, 0.272,  # 44h
+            0.283, 0.284, 0.285, 0.285,  # 42h
+            0.297, 0.298, 0.300, 0.300,  # 40h
+            # Cronológicas
+            0.180, 0.181, 0.181, 0.181,  # 44h
+            0.189, 0.190, 0.190, 0.190,  # 42h
+            0.198, 0.199, 0.200, 0.200,  # 40h
+        ]
+    })
+
+    return df_matricula, df_densidad, df_medianas
+
+df_matricula, df_densidad, df_medianas = cargar_datos()
+
+# ==============================================================================
+# 3. BARRA LATERAL (CONTROLES INTERACTIVOS PARA JEFATURAS)
+# ==============================================================================
+with st.sidebar:
+    st.markdown("### 🎛️ Simulador de Escenarios")
+    st.caption("Seleccione los parámetros para evaluar el impacto en tiempo real:")
+
+    jornada_sel = st.radio(
+        "Jornada Laboral Semanal:",
+        options=["44 hrs (Base Histórica)", "42 hrs (Tramo Intermedio)", "40 hrs (Horizonte Ley 21.561)"],
+        index=1
+    )
+    codigo_jornada = jornada_sel.split(" ")[0]  # '44', '42' o '40'
+
+    criterio_sel = st.selectbox(
+        "Criterio Contable Prof. por Hora:",
+        options=["Comparar Ambos Criterios", "Solo Horas Pedagógicas", "Solo Horas Cronológicas"],
+        index=0
+    )
+
+    st.divider()
+    st.markdown("#### 📌 Resumen Metodológico")
+    st.info(
+        "El ajuste entre horas pedagógicas y cronológicas se aplica **exclusivamente** "
+        "a los contratos por hora. Los contratos de jornada completa (JCE = 1) permanecen fijos."
+    )
+    st.caption("Fuente: Unidad de Estudios y Datos • Prorrectoría USACH (Dic 2026)")
+
+# ==============================================================================
+# 4. ENCABEZADO EJECUTIVO
+# ==============================================================================
+st.markdown("""
+<div class="header-box">
+    <div class="header-badge">Ley N° 21.561 (40 Horas) • Análisis Preliminar PAC 2026</div>
+    <h1 style="margin:0; font-size: 2.1rem; font-weight: 800; line-height: 1.2;">
+        Reducción de Jornada Laboral y su Impacto en las <span style="color:#EA7600;">JCE</span> del Personal Académico - USACH
+    </h1>
+    <p style="margin-top: 0.75rem; color: #CBD5E1; font-size: 1rem; max-width: 850px;">
+        Reducir la jornada base (44h → 42h → 40h) <strong>aumenta contablemente</strong> las Jornadas Completas Equivalentes sin nuevas contrataciones, comprimiendo indicadores clave de productividad y financiamiento (AFD).
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
+# ==============================================================================
+# 5. TARJETAS DE HALLAZGOS CLAVE (DINÁMICAS SEGÚN ESCENARIO)
+# ==============================================================================
+# Cálculo dinámico de métricas 2026 según jornada seleccionada
+tasa_base_2026 = 16.859
+tasa_actual_2026 = df_matricula.loc[df_matricula["Año"] == 2026, f"{codigo_jornada} hrs"].values[0]
+delta_tasa = tasa_actual_2026 - tasa_base_2026
+
+mediana_ped = df_medianas[(df_medianas["Año"] == "2026") & (df_medianas["Criterio"] == "Horas Pedagógicas") & (df_medianas["Jornada"] == f"{codigo_jornada} hrs")]["Mediana_JCE"].values[0]
+mediana_cron = df_medianas[(df_medianas["Año"] == "2026") & (df_medianas["Criterio"] == "Horas Cronológicas") & (df_medianas["Jornada"] == f"{codigo_jornada} hrs")]["Mediana_JCE"].values[0]
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.markdown("""
+    <div class="kpi-card">
+        <span style="color:#00A499; font-weight:700; font-size:0.75rem; text-transform:uppercase;">01. Estructura Bimodal</span>
+        <h3 style="margin:0.3rem 0; font-size:1.15rem; color:#0F172A;">Impacto solo en parciales</h3>
+        <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
+            Jornadas completas (<b>JCE = 1</b>) no cambian. El alza ocurre exclusivamente en contratos parciales (<b>0.05 a 0.6 JCE</b>).
+        </p>
+        <div style="font-size:0.78rem; color:#64748B; border-top:1px solid #F1F5F9; padding-top:0.5rem;">
+            Estabilidad estructural: <b>2023 – 2026</b>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col2:
+    st.markdown(f"""
+    <div class="kpi-card kpi-card-orange">
+        <span style="color:#EA7600; font-weight:700; font-size:0.75rem; text-transform:uppercase;">02. Criterio Metodológico ({codigo_jornada} hrs)</span>
+        <h3 style="margin:0.3rem 0; font-size:1.15rem; color:#0F172A;">Pedagógica vs. Cronológica</h3>
+        <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
+            El método de conversión pesa <b>mucho más</b> que la rebaja horaria en el volumen total de JCE.
+        </p>
+        <div style="font-size:0.78rem; color:#EA7600; font-weight:700; border-top:1px solid #F1F5F9; padding-top:0.5rem;">
+            Mediana 2026: {mediana_ped:.2f} (Ped) vs {mediana_cron:.2f} (Cron)
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col3:
+    color_delta = "#DC2626" if delta_tasa < 0 else "#059669"
+    texto_delta = f"{delta_tasa:.2f} est/JCE vs 44h" if delta_tasa != 0 else "Escenario Base (0.00)"
+    st.markdown(f"""
+    <div class="kpi-card kpi-card-blue">
+        <span style="color:#1D4ED8; font-weight:700; font-size:0.75rem; text-transform:uppercase;">03. Indicador AFD (DFL N°4)</span>
+        <h3 style="margin:0.3rem 0; font-size:1.15rem; color:#0F172A;">Matrícula / JCE (2026)</h3>
+        <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
+            Razón proyectada en {codigo_jornada} hrs: <b style="font-size:1.1rem; color:#0F172A;">{tasa_actual_2026:.2f}</b> estudiantes/JCE.
+        </p>
+        <div style="font-size:0.78rem; color:{color_delta}; font-weight:700; border-top:1px solid #F1F5F9; padding-top:0.5rem;">
+            Variación: {texto_delta}
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+st.write("")
+
+# ==============================================================================
+# 6. VISUALIZACIONES INTERACTIVAS (PLOTLY)
+# ==============================================================================
+g_col1, g_col2 = st.columns([7, 5])
+
+# --- GRÁFICA 1: EVOLUCIÓN TASA MATRÍCULA / JCE (2016-2026) ---
+with g_col1:
+    st.subheader("📉 Tasa Matrícula Total Pregrado / JCE (2016–2026)")
+    st.caption("Indicador normativo AFD (DFL N°4) bajo base de horas pedagógicas.")
+
+    fig_mat = go.Figure()
+    colores_jornada = {"44 hrs": "#2563EB", "42 hrs": "#EA7600", "40 hrs": "#059669"}
+
+    for j in ["44 hrs", "42 hrs", "40 hrs"]:
+        es_seleccionada = (j.startswith(codigo_jornada))
+        fig_mat.add_trace(go.Scatter(
+            x=df_matricula["Año"],
+            y=df_matricula[j],
+            mode="lines+markers+text" if es_seleccionada else "lines+markers",
+            name=j,
+            text=[f"{v:.2f}" if yr in [2016, 2020, 2024, 2026] else "" for yr, v in zip(df_matricula["Año"], df_matricula[j])],
+            textposition="top center",
+            line=dict(
+                color=colores_jornada[j],
+                width=4 if es_seleccionada else 2,
+                dash="solid" if es_seleccionada else "dot"
+            ),
+            marker=dict(size=8 if es_seleccionada else 5)
+        ))
+
+    fig_mat.update_layout(
+        height=370,
+        margin=dict(l=20, r=20, t=20, b=20),
+        plot_bgcolor="white",
+        yaxis=dict(title="Estudiantes / JCE", range=[15, 21.8], gridcolor="#F1F5F9"),
+        xaxis=dict(tickmode="linear", dtick=1, gridcolor="#F8FAFC"),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        hovermode="x unified"
+    )
+    st.plotly_chart(fig_mat, use_container_width=True)
+
+# --- GRÁFICA 2: DISTRIBUCIÓN DE DENSIDAD PDF (CORTE 2026) ---
+with g_col2:
+    st.subheader(f"📊 Distribución JCE 2026 ({codigo_jornada} hrs)")
+    st.caption("Comparación de densidad según criterio aplicado a profesores por hora.")
+
+    fig_pdf = go.Figure()
+
+    if criterio_sel in ["Comparar Ambos Criterios", "Solo Horas Pedagógicas"]:
+        fig_pdf.add_trace(go.Scatter(
+            x=df_densidad["JCE"],
+            y=df_densidad[f"{codigo_jornada}_ped"],
+            mode="lines",
+            name="Horas Pedagógicas",
+            fill="tozeroy",
+            line=dict(color="#1E3A8A", width=3),
+            fillcolor="rgba(30, 58, 138, 0.18)"
+        ))
+
+    if criterio_sel in ["Comparar Ambos Criterios", "Solo Horas Cronológicas"]:
+        fig_pdf.add_trace(go.Scatter(
+            x=df_densidad["JCE"],
+            y=df_densidad[f"{codigo_jornada}_cron"],
+            mode="lines",
+            name="Horas Cronológicas",
+            fill="tozeroy",
+            line=dict(color="#EA7600", width=3, dash="dash"),
+            fillcolor="rgba(234, 118, 0, 0.18)"
+        ))
+
+    fig_pdf.update_layout(
+        height=370,
+        margin=dict(l=20, r=20, t=20, b=20),
+        plot_bgcolor="white",
+        yaxis=dict(title="Densidad (PDF)", range=[0, 2.8], gridcolor="#F1F5F9"),
+        xaxis=dict(title="N° de JCE (0 = Parcial mínimo, 1 = Jornada Completa)", gridcolor="#F8FAFC"),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        hovermode="x unified"
+    )
+    st.plotly_chart(fig_pdf, use_container_width=True)
+
+# --- GRÁFICA 3: EVOLUCIÓN DE MEDIANAS INTERANUALES (2023-2026) ---
+st.subheader("📅 Estabilidad Interanual de Medianas JCE (2023–2026)")
+st.caption("La brecha metodológica entre horas pedagógicas y cronológicas se mantiene constante año a año.")
+
+fig_med = px.bar(
+    df_medianas,
+    x="Año",
+    y="Mediana_JCE",
+    color="Jornada",
+    barmode="group",
+    facet_col="Criterio",
+    text_auto=".2f",
+    color_discrete_map={"44 hrs": "#3B82F6", "42 hrs": "#14B8A6", "40 hrs": "#F59E0B"},
+    labels={"Mediana_JCE": "Mediana N° de JCE", "Año": "Año Académico"}
+)
+fig_med.update_layout(
+    height=320,
+    margin=dict(l=20, r=20, t=40, b=20),
+    plot_bgcolor="white",
+    yaxis=dict(range=[0, 0.36], gridcolor="#F1F5F9"),
+    legend=dict(orientation="h", yanchor="bottom", y=1.05, xanchor="right", x=1)
+)
+st.plotly_chart(fig_med, use_container_width=True)
+
+# ==============================================================================
+# 7. HOJA DE RUTA PARA JEFATURAS
+# ==============================================================================
+st.markdown("""
+<div class="roadmap-box">
+    <div style="color:#EA7600; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">
+        Próximos Pasos para la Toma de Decisiones
+    </div>
+    <h3 style="margin:0.25rem 0 1rem 0; font-size:1.3rem;">¿Qué requiere definición institucional inmediata?</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+        <div style="background:rgba(255,255,255,0.06); padding:1rem; border-radius:0.75rem; border:1px solid rgba(255,255,255,0.1);">
+            <strong style="color:#00A499;">1. Homologar Criterio Horario</strong>
+            <p style="font-size:0.85rem; color:#CBD5E1; margin-top:0.4rem; margin-bottom:0;">
+                Definir un estándar único de reporte (pedagógica vs. cronológica) junto a DGP antes de proyectar impactos presupuestarios.
+            </p>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:1rem; border-radius:0.75rem; border:1px solid rgba(255,255,255,0.1);">
+            <strong style="color:#EA7600;">2. Desagregar Matrícula AFD</strong>
+            <p style="font-size:0.85rem; color:#CBD5E1; margin-top:0.4rem; margin-bottom:0;">
+                Separar programas regulares de especiales en la Fase 2 para calcular el efecto neto exacto en el Aporte Fiscal Directo.
+            </p>
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
