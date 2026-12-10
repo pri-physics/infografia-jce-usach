@@ -154,6 +154,24 @@ df_matricula, df_densidad, df_medianas = cargar_datos()
 # 3. BARRA LATERAL (CONTROLES INTERACTIVOS PARA JEFATURAS)
 # ==============================================================================
 with st.sidebar:
+    # --- BOTÓN DESTACADO DE DESCARGA DEL INFORME PDF ---
+    nombre_pdf = "Informe_JCE_USACH_2026.pdf"  # Asegúrate de que coincida con el nombre en GitHub
+    try:
+        with open(nombre_pdf, "rb") as pdf_file:
+            pdf_bytes = pdf_file.read()
+        st.download_button(
+            label="⬇️ DESCARGAR INFORME COMPLETO (PDF)",
+            data=pdf_bytes,
+            file_name=nombre_pdf,
+            mime="application/pdf",
+            use_container_width=True,
+            type="primary"
+        )
+    except FileNotFoundError:
+        st.warning(f"⚠️ Sube el archivo '{nombre_pdf}' al repositorio de GitHub para activar la descarga.")
+
+    st.divider()
+
     st.markdown("### 🎛️ Simulador de Escenarios")
     st.caption("Seleccione los parámetros para evaluar el impacto en tiempo real:")
 
