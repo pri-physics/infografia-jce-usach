@@ -188,7 +188,7 @@ st.markdown("""
         Reducción de Jornada Laboral y su Impacto en las <span style="color:#EA7600;">JCE</span> del Personal Académico - USACH
     </h1>
     <p style="margin-top: 0.75rem; color: #CBD5E1; font-size: 1rem; max-width: 850px;">
-        Reducir la jornada base (44h → 42h → 40h) <strong>aumenta contablemente</strong> las Jornadas Completas Equivalentes sin nuevas contrataciones, comprimiendo indicadores clave de productividad y financiamiento (AFD).
+        Al bajar la jornada base de referencia (44h → 42h → 40h), cada contrato parcial representa una fracción mayor de jornada completa. Esto <strong>eleva el total de JCE sin contratar más docentes</strong> y reduce artificialmente indicadores clave como Estudiantes por JCE (AFD).
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -207,15 +207,17 @@ mediana_cron = df_medianas[(df_medianas["Año"] == "2026") & (df_medianas["Crite
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.markdown("""
+    pct_alza = ((44 / int(codigo_jornada)) - 1) * 100
+    texto_alza = f"+{pct_alza:.1f}% mecánico en parciales" if pct_alza > 0 else "Base de referencia (0.0%)"
+    st.markdown(f"""
     <div class="kpi-card">
-        <span style="color:#00A499; font-weight:700; font-size:0.75rem; text-transform:uppercase;">01. Estructura Bimodal</span>
-        <h3 style="margin:0.3rem 0; font-size:1.15rem; color:#0F172A;">Impacto solo en parciales</h3>
+        <span style="color:#00A499; font-weight:700; font-size:0.75rem; text-transform:uppercase;">01. Foco del Impacto ({codigo_jornada} hrs)</span>
+        <h3 style="margin:0.3rem 0; font-size:1.8rem; color:#0F172A;">Alza concentrada en Prof. por Hora</h3>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
-            Jornadas completas (<b>JCE = 1</b>) no cambian. El alza ocurre exclusivamente en contratos parciales (<b>0.05 a 0.6 JCE</b>).
+            Cada contrato parcial (0.05 a 0.6 JCE) sube un <b>{pct_alza:.1f}%</b> su equivalencia al reducir el divisor horario de 44h a {codigo_jornada}h.
         </p>
-        <div style="font-size:0.78rem; color:#64748B; border-top:1px solid #F1F5F9; padding-top:0.5rem;">
-            Estabilidad estructural: <b>2023 – 2026</b>
+        <div style="font-size:0.78rem; color:#00A499; font-weight:700; border-top:1px solid #F1F5F9; padding-top:0.5rem;">
+            Efecto unitario: {texto_alza}
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -224,12 +226,12 @@ with col2:
     st.markdown(f"""
     <div class="kpi-card kpi-card-orange">
         <span style="color:#EA7600; font-weight:700; font-size:0.75rem; text-transform:uppercase;">02. Criterio Metodológico ({codigo_jornada} hrs)</span>
-        <h3 style="margin:0.3rem 0; font-size:1.15rem; color:#0F172A;">Pedagógica vs. Cronológica</h3>
+        <h3 style="margin:0.3rem 0; font-size:1.8rem; color:#0F172A;">Hora Pedagógica vs. Cronológica</h3>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
-            El método de conversión pesa <b>mucho más</b> que la rebaja horaria en el volumen total de JCE.
+            La unidad de conversión horaria incide con <b>mayor magnitud</b> en el cálculo agregado de JCE que la propia reducción de la jornada laboral.
         </p>
         <div style="font-size:0.78rem; color:#EA7600; font-weight:700; border-top:1px solid #F1F5F9; padding-top:0.5rem;">
-            Mediana 2026: {mediana_ped:.2f} (Ped) vs {mediana_cron:.2f} (Cron)
+            Mediana 2026: {mediana_ped:.2f} (Pedagógica) vs. {mediana_cron:.2f} (Cronológica)
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -240,7 +242,7 @@ with col3:
     st.markdown(f"""
     <div class="kpi-card kpi-card-blue">
         <span style="color:#1D4ED8; font-weight:700; font-size:0.75rem; text-transform:uppercase;">03. Indicador AFD (DFL N°4)</span>
-        <h3 style="margin:0.3rem 0; font-size:1.15rem; color:#0F172A;">Matrícula / JCE (2026)</h3>
+        <h3 style="margin:0.3rem 0; font-size:1.8rem; color:#0F172A;">Matrícula / JCE (2026)</h3>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:0.5rem;">
             Razón proyectada en {codigo_jornada} hrs: <b style="font-size:1.1rem; color:#0F172A;">{tasa_actual_2026:.2f}</b> estudiantes/JCE.
         </p>
