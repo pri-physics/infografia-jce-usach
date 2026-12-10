@@ -410,7 +410,7 @@ with g_col2:
             tickfont=dict(size=13)
         ),
         xaxis=dict(
-            title=dict(text="N° de JCE (0 = Parcial, 1 = Jornada Completa)", font=dict(size=13, weight="bold")),
+            title=dict(text="N° de JCE", font=dict(size=13, weight="bold")),
             gridcolor="#F1F5F9",
             showline=True,
             linecolor="#94A3B8",
