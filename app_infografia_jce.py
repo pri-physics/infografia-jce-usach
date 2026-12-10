@@ -304,7 +304,7 @@ g_col1, g_col2 = st.columns([7, 5])
 # --- GRÁFICA 1: EVOLUCIÓN TASA MATRÍCULA / JCE (2016-2026) ---
 with g_col1:
     st.subheader("📉 Tasa Matrícula Total Pregrado / JCE (2016–2026)")
-    st.markdown("<p style='color:#0a0a0a; font-size:1.0rem; margin-top:-0.5rem; margin-bottom:1rem;'>Indicador normativo AFD (DFL N°4) bajo base de horas pedagógicas.</p>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#0a0a0a; font-size:0.9rem; margin-top:-0.5rem; margin-bottom:1rem;'>Indicador normativo AFD (DFL N°4) bajo base de horas pedagógicas.</p>", unsafe_allow_html=True)
 
     fig_mat = go.Figure()
     colores_jornada = {"44 hrs": "#2563EB", "42 hrs": "#EA7600", "40 hrs": "#059669"}
@@ -369,7 +369,7 @@ with g_col1:
 # --- GRÁFICA 2: DISTRIBUCIÓN DE DENSIDAD PDF (CORTE 2026) ---
 with g_col2:
     st.subheader(f"📊 Distribución JCE 2026 ({codigo_jornada} hrs)")
-    st.markdown("<p style='color:#0a0a0a; font-size:1.0rem; margin-top:-0.5rem; margin-bottom:1rem;'>Comparación de densidad según criterio aplicado a profesores por hora.</p>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#0a0a0a; font-size:0.9rem; margin-top:-0.5rem; margin-bottom:1rem;'>Comparación de distribuciones según criterio aplicado a profesores por hora.</p>", unsafe_allow_html=True)
 
     fig_pdf = go.Figure()
 
@@ -433,7 +433,7 @@ with g_col2:
 
 # --- GRÁFICA 3: HEATMAP DOBLE (SPLIT HEATMAP) PEDAGÓGICA VS CRONOLÓGICA (2023-2026) ---
 st.subheader("Comparación: Horas Pedagógicas vs. Cronológicas (2023–2026)")
-st.markdown("<p style='color:#0a0a0a; font-size:1.0rem; margin-top:-0.5rem; margin-bottom:1rem;'>Cada celda compara la mediana de JCE (y su rango intercuartílico entre paréntesis) según criterio: mitad izquierda en Horas Pedagógicas (azul) vs. mitad derecha en Horas Cronológicas (naranjo).</p>", unsafe_allow_html=True)
+st.markdown("<p style='color:#0a0a0a; font-size:0.9rem; margin-top:-0.5rem; margin-bottom:1rem;'>Cada celda compara la mediana de JCE (y su rango intercuartílico entre paréntesis) según criterio: mitad izquierda en Horas Pedagógicas (azul) vs. mitad derecha en Horas Cronológicas (naranjo).</p>", unsafe_allow_html=True)
 
 jornadas_split = ["44 hrs (Base Histórica)", "42 hrs (Tramo Intermedio)", "40 hrs (Horizonte Ley 21.561)"]
 anios_split = ["2023", "2024", "2025", "2026"]
