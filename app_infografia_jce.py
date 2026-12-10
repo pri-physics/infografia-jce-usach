@@ -2,7 +2,7 @@
 """
 Created on Thu Dec 10 13:29:57 2026
 
-@author: USACH
+@author: Pri
 """
 
 import streamlit as st
@@ -20,6 +20,33 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# ==============================================================================
+# CONTROL DE ACCESO MEDIANTE CONTRASEÑA (STREAMLIT SECRETS)
+# ==============================================================================
+def verificar_acceso():
+    """Bloquea la visualización hasta que se ingrese la contraseña institucional."""
+    if st.session_state.get("autenticado", False):
+        return True
+
+    # Contraseña configurada en Streamlit Cloud Secrets (o valor por defecto local)
+    clave_correcta = st.secrets.get("PASSWORD", "jceusach2026")
+
+    col_izq, col_centro, col_der = st.columns([1, 1.5, 1])
+    with col_centro:
+        st.markdown("### 🔒 Acceso Restringido — USACH")
+        st.caption("Informe Preliminar JCE • Unidad de Estudios y Datos")
+        clave_ingresada = st.text_input("Ingrese la clave de acceso para jefaturas:", type="password")
+        if st.button("Ingresar", use_container_width=True, type="primary"):
+            if clave_ingresada == clave_correcta:
+                st.session_state["autenticado"] = True
+                st.rerun()
+            else:
+                st.error("Contraseña incorrecta. Intente nuevamente.")
+    return False
+
+if not verificar_acceso():
+    st.stop()
 
 # Inyección de CSS personalizado para estética ejecutiva USACH
 st.markdown("""
@@ -356,3 +383,13 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
+
+
+
+
+
+
+
+
+
+
