@@ -431,42 +431,81 @@ with g_col2:
     )
     st.plotly_chart(fig_pdf, use_container_width=True)
 
-# --- GRÁFICA 3: EVOLUCIÓN DE MEDIANAS INTERANUALES (2023-2026) ---
-st.subheader("📅 Estabilidad Interanual de Medianas JCE (2023–2026)")
-st.caption("La brecha metodológica entre horas pedagógicas y cronológicas se mantiene constante año a año.")
+# --- GRÁFICA 3: HEATMAP EJECUTIVO DE MEDIANAS Y RANGO INTERCUARTÍLICO (2023-2026) ---
+st.subheader("📅 Matriz de Estabilidad Interanual JCE: Mediana y Rango Central (2023–2026)")
+st.caption("Mapa de calor comparativo: la intensidad del color evidencia que la brecha entre criterio pedagógico y cronológico supera el efecto de la rebaja horaria.")
 
-fig_med = px.bar(
-    df_medianas,
-    x="Año",
-    y="Mediana_JCE",
-    color="Jornada",
-    barmode="group",
-    facet_col="Criterio",
-    text_auto=".2f",
-    color_discrete_map={"44 hrs": "#3B82F6", "42 hrs": "#14B8A6", "40 hrs": "#F59E0B"},
-    labels={"Mediana_JCE": "Mediana N° de JCE", "Año": "Año Académico"}
-)
-fig_med.update_traces(textfont_size=13, textposition="outside")
-fig_med.update_layout(
-    height=350,
-    margin=dict(l=40, r=20, t=55, b=40),
+filas_heatmap = [
+    "Horas Pedagógicas — 40 hrs",
+    "Horas Pedagógicas — 42 hrs",
+    "Horas Pedagógicas — 44 hrs",
+    "Horas Cronológicas — 40 hrs",
+    "Horas Cronológicas — 42 hrs",
+    "Horas Cronológicas — 44 hrs",
+]
+anios_heatmap = ["2023", "2024", "2025", "2026"]
+
+# Valores de Mediana extraídos de los Boxplots (Panel A y Panel B)
+z_medianas = [
+    [0.297, 0.298, 0.300, 0.300],  # Ped 40h
+    [0.283, 0.284, 0.285, 0.285],  # Ped 42h
+    [0.270, 0.271, 0.272, 0.272],  # Ped 44h
+    [0.198, 0.199, 0.200, 0.200],  # Cron 40h
+    [0.189, 0.190, 0.190, 0.190],  # Cron 42h
+    [0.180, 0.181, 0.181, 0.181],  # Cron 44h
+]
+
+# Etiquetas enriquecidas con Mediana + Rango Intercuartílico (Q1 - Q3) del Boxplot
+texto_celdas = [
+    ["<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.20 – Q3: 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.15 – Q3: 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.15 – Q3: 0.60)</span>", "<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.15 – Q3: 0.60)</span>"],
+    ["<b>0.28 JCE</b><br><span style='font-size:11px'>(Q1: 0.19 – Q3: 0.52)</span>", "<b>0.28 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.52)</span>", "<b>0.29 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.57)</span>", "<b>0.29 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.57)</span>"],
+    ["<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.18 – Q3: 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.55)</span>", "<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.55)</span>"],
+    ["<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.37)</span>", "<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.40)</span>"],
+    ["<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.35)</span>", "<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.38)</span>"],
+    ["<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.33)</span>", "<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.36)</span>"],
+]
+
+fig_heat = go.Figure(data=go.Heatmap(
+    z=z_medianas,
+    x=anios_heatmap,
+    y=filas_heatmap,
+    text=texto_celdas,
+    texttemplate="%{text}",
+    textfont=dict(size=13),
+    colorscale=[
+        [0.0, "#FFF7ED"],   # Naranja muy suave (Cronológicas)
+        [0.45, "#FDBA74"],  # Naranja medio
+        [0.55, "#99F6E4"],  # Transición Teal
+        [1.0, "#0F766E"]    # Verde azulado profundo USACH (Pedagógicas)
+    ],
+    xgap=4,
+    ygap=4,
+    colorbar=dict(
+        title=dict(text="Mediana JCE", font=dict(size=13, weight="bold")),
+        tickformat=".2f",
+        thickness=16
+    ),
+    hovertemplate="<b>%{y}</b><br>Año: %{x}<br>Mediana: %{z:.3f} JCE<extra></extra>"
+))
+
+fig_heat.update_layout(
+    height=430,
+    margin=dict(l=20, r=20, t=25, b=30),
     plot_bgcolor="white",
     paper_bgcolor="white",
-    font=dict(size=13, color="#1E293B"),
-    yaxis=dict(range=[0, 0.36], gridcolor="#E2E8F0", showline=True, linecolor="#94A3B8", tickfont=dict(size=13)),
-    legend=dict(
-        orientation="h",
-        yanchor="bottom",
-        y=1.06,
-        xanchor="right",
-        x=1,
-        font=dict(size=14, color="#0F172A"),
-        bgcolor="rgba(248, 250, 252, 0.9)",
-        bordercolor="#CBD5E1",
-        borderwidth=1
+    font=dict(size=13, color="#0F172A"),
+    xaxis=dict(
+        side="top",
+        tickfont=dict(size=14, weight="bold"),
+        showgrid=False
+    ),
+    yaxis=dict(
+        autorange="reversed",
+        tickfont=dict(size=13, weight="bold"),
+        showgrid=False
     )
 )
-st.plotly_chart(fig_med, use_container_width=True)
+st.plotly_chart(fig_heat, use_container_width=True)
 
 # ==============================================================================
 # 7. HOJA DE RUTA PARA JEFATURAS
@@ -493,11 +532,3 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
-
-
-
-
-
-
-
-
