@@ -4,7 +4,6 @@ Created on Thu Dec 10 13:29:57 2026
 
 @author: Pri
 """
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -272,24 +271,53 @@ with g_col1:
             x=df_matricula["Año"],
             y=df_matricula[j],
             mode="lines+markers+text" if es_seleccionada else "lines+markers",
-            name=j,
-            text=[f"{v:.2f}" if yr in [2016, 2020, 2024, 2026] else "" for yr, v in zip(df_matricula["Año"], df_matricula[j])],
-            textposition="top center",
+            name=f"<b>{j}</b>" if es_seleccionada else j,
+            text=[f"<b>{v:.2f}</b>" if yr in [2016, 2020, 2024, 2026] else "" for yr, v in zip(df_matricula["Año"], df_matricula[j])],
+            textposition="bottom center" if j == "40 hrs" else ("middle right" if j == "42 hrs" else "top center"),
+            textfont=dict(size=13, color=colores_jornada[j]),
+            cliponaxis=False,
             line=dict(
                 color=colores_jornada[j],
-                width=4 if es_seleccionada else 2,
+                width=4.5 if es_seleccionada else 2.2,
                 dash="solid" if es_seleccionada else "dot"
             ),
-            marker=dict(size=8 if es_seleccionada else 5)
+            marker=dict(size=9 if es_seleccionada else 6)
         ))
 
     fig_mat.update_layout(
-        height=370,
-        margin=dict(l=20, r=20, t=20, b=20),
+        height=400,
+        margin=dict(l=40, r=45, t=55, b=40),
         plot_bgcolor="white",
-        yaxis=dict(title="Estudiantes / JCE", range=[15, 21.8], gridcolor="#F1F5F9"),
-        xaxis=dict(tickmode="linear", dtick=1, gridcolor="#F8FAFC"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        paper_bgcolor="white",
+        font=dict(size=13, color="#1E293B"),
+        yaxis=dict(
+            title=dict(text="Estudiantes / JCE", font=dict(size=14, weight="bold")),
+            range=[15, 21.8],
+            gridcolor="#E2E8F0",
+            zeroline=False,
+            showline=True,
+            linecolor="#94A3B8",
+            tickfont=dict(size=13)
+        ),
+        xaxis=dict(
+            tickmode="linear",
+            dtick=1,
+            gridcolor="#F1F5F9",
+            showline=True,
+            linecolor="#94A3B8",
+            tickfont=dict(size=13)
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.03,
+            xanchor="left",
+            x=0,
+            font=dict(size=15, color="#0F172A"),
+            bgcolor="rgba(248, 250, 252, 0.9)",
+            bordercolor="#CBD5E1",
+            borderwidth=1
+        ),
         hovermode="x unified"
     )
     st.plotly_chart(fig_mat, use_container_width=True)
@@ -308,7 +336,7 @@ with g_col2:
             mode="lines",
             name="Horas Pedagógicas",
             fill="tozeroy",
-            line=dict(color="#1E3A8A", width=3),
+            line=dict(color="#1E3A8A", width=3.5),
             fillcolor="rgba(30, 58, 138, 0.18)"
         ))
 
@@ -319,17 +347,42 @@ with g_col2:
             mode="lines",
             name="Horas Cronológicas",
             fill="tozeroy",
-            line=dict(color="#EA7600", width=3, dash="dash"),
+            line=dict(color="#EA7600", width=3.5, dash="dash"),
             fillcolor="rgba(234, 118, 0, 0.18)"
         ))
 
     fig_pdf.update_layout(
-        height=370,
-        margin=dict(l=20, r=20, t=20, b=20),
+        height=400,
+        margin=dict(l=40, r=20, t=55, b=40),
         plot_bgcolor="white",
-        yaxis=dict(title="Densidad (PDF)", range=[0, 2.8], gridcolor="#F1F5F9"),
-        xaxis=dict(title="N° de JCE (0 = Parcial mínimo, 1 = Jornada Completa)", gridcolor="#F8FAFC"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        paper_bgcolor="white",
+        font=dict(size=13, color="#1E293B"),
+        yaxis=dict(
+            title=dict(text="Densidad (PDF)", font=dict(size=14, weight="bold")),
+            range=[0, 2.8],
+            gridcolor="#E2E8F0",
+            showline=True,
+            linecolor="#94A3B8",
+            tickfont=dict(size=13)
+        ),
+        xaxis=dict(
+            title=dict(text="N° de JCE (0 = Parcial, 1 = Jornada Completa)", font=dict(size=13, weight="bold")),
+            gridcolor="#F1F5F9",
+            showline=True,
+            linecolor="#94A3B8",
+            tickfont=dict(size=13)
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.03,
+            xanchor="left",
+            x=0,
+            font=dict(size=14, color="#0F172A"),
+            bgcolor="rgba(248, 250, 252, 0.9)",
+            bordercolor="#CBD5E1",
+            borderwidth=1
+        ),
         hovermode="x unified"
     )
     st.plotly_chart(fig_pdf, use_container_width=True)
@@ -349,12 +402,25 @@ fig_med = px.bar(
     color_discrete_map={"44 hrs": "#3B82F6", "42 hrs": "#14B8A6", "40 hrs": "#F59E0B"},
     labels={"Mediana_JCE": "Mediana N° de JCE", "Año": "Año Académico"}
 )
+fig_med.update_traces(textfont_size=13, textposition="outside")
 fig_med.update_layout(
-    height=320,
-    margin=dict(l=20, r=20, t=40, b=20),
+    height=350,
+    margin=dict(l=40, r=20, t=55, b=40),
     plot_bgcolor="white",
-    yaxis=dict(range=[0, 0.36], gridcolor="#F1F5F9"),
-    legend=dict(orientation="h", yanchor="bottom", y=1.05, xanchor="right", x=1)
+    paper_bgcolor="white",
+    font=dict(size=13, color="#1E293B"),
+    yaxis=dict(range=[0, 0.36], gridcolor="#E2E8F0", showline=True, linecolor="#94A3B8", tickfont=dict(size=13)),
+    legend=dict(
+        orientation="h",
+        yanchor="bottom",
+        y=1.06,
+        xanchor="right",
+        x=1,
+        font=dict(size=14, color="#0F172A"),
+        bgcolor="rgba(248, 250, 252, 0.9)",
+        bordercolor="#CBD5E1",
+        borderwidth=1
+    )
 )
 st.plotly_chart(fig_med, use_container_width=True)
 
@@ -383,8 +449,6 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
-
-
 
 
 
