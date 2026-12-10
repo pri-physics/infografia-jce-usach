@@ -432,8 +432,8 @@ with g_col2:
     st.plotly_chart(fig_pdf, use_container_width=True)
 
 # --- GRÁFICA 3: HEATMAP EJECUTIVO DE MEDIANAS Y RANGO INTERCUARTÍLICO (2023-2026) ---
-st.subheader("📅 Matriz de Estabilidad Interanual JCE: Mediana y Rango Central (2023–2026)")
-st.caption("Mapa de calor comparativo: la intensidad del color evidencia que la brecha entre criterio pedagógico y cronológico supera el efecto de la rebaja horaria.")
+st.subheader("Matriz de Estabilidad Interanual JCE: Mediana y Rango Central de Datos (2023–2026)")
+st.caption("Mapa de calor comparativo: cada celda muestra la mediana (50% central) y el rango intercuartílico (Q3-Q1). La intensidad del color evidencia que el criterio horario pesa más que la rebaja de jornada.")
 
 filas_heatmap = [
     "Horas Pedagógicas — 40 hrs",
@@ -455,14 +455,14 @@ z_medianas = [
     [0.180, 0.181, 0.181, 0.181],  # Cron 44h
 ]
 
-# Etiquetas enriquecidas con Mediana + Rango Intercuartílico (Q1 - Q3) del Boxplot
+# Etiquetas limpias: Mediana + Rango central de los datos sin sobrecargar con "Q1/Q3"
 texto_celdas = [
-    ["<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.20 – Q3: 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.15 – Q3: 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.15 – Q3: 0.60)</span>", "<b>0.30 JCE</b><br><span style='font-size:11px'>(Q1: 0.15 – Q3: 0.60)</span>"],
-    ["<b>0.28 JCE</b><br><span style='font-size:11px'>(Q1: 0.19 – Q3: 0.52)</span>", "<b>0.28 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.52)</span>", "<b>0.29 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.57)</span>", "<b>0.29 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.57)</span>"],
-    ["<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.18 – Q3: 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.55)</span>", "<b>0.27 JCE</b><br><span style='font-size:11px'>(Q1: 0.14 – Q3: 0.55)</span>"],
-    ["<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.37)</span>", "<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11px'>(Q1: 0.10 – Q3: 0.40)</span>"],
-    ["<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.35)</span>", "<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.38)</span>"],
-    ["<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.33)</span>", "<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11px'>(Q1: 0.09 – Q3: 0.36)</span>"],
+    ["<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.20 – 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.15 – 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.15 – 0.60)</span>", "<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.15 – 0.60)</span>"],
+    ["<b>0.28 JCE</b><br><span style='font-size:11.5px'>(0.19 – 0.52)</span>", "<b>0.28 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.52)</span>", "<b>0.29 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.57)</span>", "<b>0.29 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.57)</span>"],
+    ["<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.18 – 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.55)</span>", "<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.55)</span>"],
+    ["<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.37)</span>", "<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.40)</span>"],
+    ["<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.35)</span>", "<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.38)</span>"],
+    ["<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.33)</span>", "<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.36)</span>"],
 ]
 
 fig_heat = go.Figure(data=go.Heatmap(
@@ -471,12 +471,13 @@ fig_heat = go.Figure(data=go.Heatmap(
     y=filas_heatmap,
     text=texto_celdas,
     texttemplate="%{text}",
-    textfont=dict(size=13),
+    textfont=dict(size=13, color="#0F172A"),
     colorscale=[
-        [0.0, "#FFF7ED"],   # Naranja muy suave (Cronológicas)
-        [0.45, "#FDBA74"],  # Naranja medio
-        [0.55, "#99F6E4"],  # Transición Teal
-        [1.0, "#0F766E"]    # Verde azulado profundo USACH (Pedagógicas)
+        [0.0, "#66BB6A"],   # Verde suave (valores bajos)
+        [0.25, "#B2DF8A"],  # Verde lima claro
+        [0.50, "#FFF59D"],  # Amarillo pastel neutro (zona media)
+        [0.75, "#FFB74D"],  # Naranja cálido
+        [1.0, "#F06236"]    # Naranja rojizo intenso (valores altos)
     ],
     xgap=4,
     ygap=4,
