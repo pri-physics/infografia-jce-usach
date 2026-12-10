@@ -431,82 +431,148 @@ with g_col2:
     )
     st.plotly_chart(fig_pdf, use_container_width=True)
 
-# --- GRÁFICA 3: HEATMAP EJECUTIVO DE MEDIANAS Y RANGO INTERCUARTÍLICO (2023-2026) ---
-st.subheader("Matriz de Estabilidad Interanual JCE: Mediana y Rango Central de Datos (2023–2026)")
-st.caption("Mapa de calor comparativo: cada celda muestra la mediana (50% central) y el rango intercuartílico (Q3-Q1). La intensidad del color evidencia que el criterio horario pesa más que la rebaja de jornada.")
+# --- GRÁFICA 3: HEATMAP DOBLE (SPLIT HEATMAP) PEDAGÓGICA VS CRONOLÓGICA (2023-2026) ---
+st.subheader("🔥 Comparación Directa Interanual: Horas Pedagógicas vs. Cronológicas (2023–2026)")
+st.caption("Cada celda compara lado a lado la mediana de JCE según criterio: mitad izquierda en Horas Pedagógicas (azul/teal) vs. mitad derecha en Horas Cronológicas (naranjo/coral).")
 
-filas_heatmap = [
-    "Horas Pedagógicas — 40 hrs",
-    "Horas Pedagógicas — 42 hrs",
-    "Horas Pedagógicas — 44 hrs",
-    "Horas Cronológicas — 40 hrs",
-    "Horas Cronológicas — 42 hrs",
-    "Horas Cronológicas — 44 hrs",
+jornadas_split = ["44 hrs (Base Histórica)", "42 hrs (Tramo Intermedio)", "40 hrs (Horizonte Ley 21.561)"]
+anios_split = ["2023", "2024", "2025", "2026"]
+
+# Matrices 3x4 (Filas: 44h, 42h, 40h | Columnas: 2023, 2024, 2025, 2026)
+z_ped = [
+    [0.270, 0.271, 0.272, 0.272],  # 44h
+    [0.283, 0.284, 0.285, 0.285],  # 42h
+    [0.297, 0.298, 0.300, 0.300],  # 40h
 ]
-anios_heatmap = ["2023", "2024", "2025", "2026"]
-
-# Valores de Mediana extraídos de los Boxplots (Panel A y Panel B)
-z_medianas = [
-    [0.297, 0.298, 0.300, 0.300],  # Ped 40h
-    [0.283, 0.284, 0.285, 0.285],  # Ped 42h
-    [0.270, 0.271, 0.272, 0.272],  # Ped 44h
-    [0.198, 0.199, 0.200, 0.200],  # Cron 40h
-    [0.189, 0.190, 0.190, 0.190],  # Cron 42h
-    [0.180, 0.181, 0.181, 0.181],  # Cron 44h
+z_cron = [
+    [0.180, 0.181, 0.181, 0.181],  # 44h
+    [0.189, 0.190, 0.190, 0.190],  # 42h
+    [0.198, 0.199, 0.200, 0.200],  # 40h
 ]
 
-# Etiquetas limpias: Mediana + Rango central de los datos sin sobrecargar con "Q1/Q3"
-texto_celdas = [
-    ["<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.20 – 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.15 – 0.55)</span>", "<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.15 – 0.60)</span>", "<b>0.30 JCE</b><br><span style='font-size:11.5px'>(0.15 – 0.60)</span>"],
-    ["<b>0.28 JCE</b><br><span style='font-size:11.5px'>(0.19 – 0.52)</span>", "<b>0.28 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.52)</span>", "<b>0.29 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.57)</span>", "<b>0.29 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.57)</span>"],
-    ["<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.18 – 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.50)</span>", "<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.55)</span>", "<b>0.27 JCE</b><br><span style='font-size:11.5px'>(0.14 – 0.55)</span>"],
-    ["<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.37)</span>", "<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.40)</span>", "<b>0.20 JCE</b><br><span style='font-size:11.5px'>(0.10 – 0.40)</span>"],
-    ["<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.35)</span>", "<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.38)</span>", "<b>0.19 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.38)</span>"],
-    ["<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.33)</span>", "<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.36)</span>", "<b>0.18 JCE</b><br><span style='font-size:11.5px'>(0.09 – 0.36)</span>"],
+rango_ped = [
+    ["0.18–0.50", "0.14–0.50", "0.14–0.55", "0.14–0.55"],
+    ["0.19–0.52", "0.14–0.52", "0.14–0.57", "0.14–0.57"],
+    ["0.20–0.55", "0.15–0.55", "0.15–0.60", "0.15–0.60"],
+]
+rango_cron = [
+    ["0.09–0.33", "0.09–0.36", "0.09–0.36", "0.09–0.36"],
+    ["0.09–0.35", "0.09–0.38", "0.09–0.38", "0.09–0.38"],
+    ["0.10–0.37", "0.10–0.40", "0.10–0.40", "0.10–0.40"],
 ]
 
-fig_heat = go.Figure(data=go.Heatmap(
-    z=z_medianas,
-    x=anios_heatmap,
-    y=filas_heatmap,
-    text=texto_celdas,
-    texttemplate="%{text}",
-    textfont=dict(size=13, color="#0F172A"),
-    colorscale=[
-        [0.0, "#66BB6A"],   # Verde suave (valores bajos)
-        [0.25, "#B2DF8A"],  # Verde lima claro
-        [0.50, "#FFF59D"],  # Amarillo pastel neutro (zona media)
-        [0.75, "#FFB74D"],  # Naranja cálido
-        [1.0, "#F06236"]    # Naranja rojizo intenso (valores altos)
-    ],
-    xgap=4,
-    ygap=4,
-    colorbar=dict(
-        title=dict(text="Mediana JCE", font=dict(size=13, weight="bold")),
-        tickformat=".2f",
-        thickness=16
+# Funciones de color proporcionales (estilo PuBuGn para Pedagógica y OrRd para Cronológica)
+def color_ped(val):
+    # Escala entre 0.265 y 0.305
+    t = np.clip((val - 0.265) / (0.305 - 0.265), 0, 1)
+    r = int(166 + t * (1 - 166))
+    g = int(216 + t * (128 - 216))
+    b = int(229 + t * (122 - 229))
+    return f"rgb({r},{g},{b})"
+
+def color_cron(val):
+    # Escala entre 0.175 y 0.205
+    t = np.clip((val - 0.175) / (0.205 - 0.175), 0, 1)
+    r = int(253 + t * (227 - 253))
+    g = int(208 + t * (74 - 208))
+    b = int(162 + t * (51 - 162))
+    return f"rgb({r},{g},{b})"
+
+fig_split = go.Figure()
+
+# Construcción de bloques divididos por celda
+ancho_mitad = 0.38
+alto_celda = 0.62
+
+for i, jor in enumerate(jornadas_split):
+    for j, anio in enumerate(anios_split):
+        vp = z_ped[i][j]
+        vc = z_cron[i][j]
+
+        # Mitad Izquierda: Horas Pedagógicas
+        fig_split.add_shape(
+            type="rect",
+            x0=j - ancho_mitad, x1=j,
+            y0=i - alto_celda / 2, y1=i + alto_celda / 2,
+            fillcolor=color_ped(vp),
+            line=dict(color="#0F172A", width=1.5)
+        )
+        fig_split.add_annotation(
+            x=j - ancho_mitad / 2, y=i,
+            text=f"<b>{vp:.2f}</b><br><span style='font-size:10.5px'>({rango_ped[i][j]})</span>",
+            showarrow=False,
+            font=dict(size=13, color="#0F172A")
+        )
+
+        # Mitad Derecha: Horas Cronológicas
+        fig_split.add_shape(
+            type="rect",
+            x0=j, x1=j + ancho_mitad,
+            y0=i - alto_celda / 2, y1=i + alto_celda / 2,
+            fillcolor=color_cron(vc),
+            line=dict(color="#0F172A", width=1.5)
+        )
+        fig_split.add_annotation(
+            x=j + ancho_mitad / 2, y=i,
+            text=f"<b>{vc:.2f}</b><br><span style='font-size:10.5px'>({rango_cron[i][j]})</span>",
+            showarrow=False,
+            font=dict(size=13, color="#0F172A")
+        )
+
+# Trazas invisibles para generar las dos barras de color laterales (como en tu ejemplo)
+fig_split.add_trace(go.Scatter(
+    x=[None], y=[None], mode="markers",
+    marker=dict(
+        colorscale=[[0, "#A6D8E5"], [0.5, "#3690C0"], [1, "#01807A"]],
+        cmin=0.27, cmax=0.30, showscale=True,
+        colorbar=dict(
+            title=dict(text="H. Pedagógica", font=dict(size=12, weight="bold")),
+            x=1.01, len=0.82, thickness=15, tickformat=".2f"
+        )
     ),
-    hovertemplate="<b>%{y}</b><br>Año: %{x}<br>Mediana: %{z:.3f} JCE<extra></extra>"
+    showlegend=False
 ))
 
-fig_heat.update_layout(
-    height=430,
-    margin=dict(l=20, r=20, t=25, b=30),
+fig_split.add_trace(go.Scatter(
+    x=[None], y=[None], mode="markers",
+    marker=dict(
+        colorscale=[[0, "#FDD0A2"], [0.5, "#FC8D59"], [1, "#E34A33"]],
+        cmin=0.18, cmax=0.20, showscale=True,
+        colorbar=dict(
+            title=dict(text="H. Cronológica", font=dict(size=12, weight="bold")),
+            x=1.10, len=0.82, thickness=15, tickformat=".2f"
+        )
+    ),
+    showlegend=False
+))
+
+fig_split.update_layout(
+    height=370,
+    margin=dict(l=20, r=135, t=40, b=25),
     plot_bgcolor="white",
     paper_bgcolor="white",
-    font=dict(size=13, color="#0F172A"),
     xaxis=dict(
+        tickmode="array",
+        tickvals=[0, 1, 2, 3],
+        ticktext=anios_split,
+        range=[-0.55, 3.55],
         side="top",
-        tickfont=dict(size=14, weight="bold"),
-        showgrid=False
+        showgrid=False,
+        zeroline=False,
+        tickfont=dict(size=15, weight="bold", color="#0F172A")
     ),
     yaxis=dict(
-        autorange="reversed",
-        tickfont=dict(size=13, weight="bold"),
-        showgrid=False
+        tickmode="array",
+        tickvals=[0, 1, 2],
+        ticktext=jornadas_split,
+        range=[2.55, -0.55],
+        showgrid=False,
+        zeroline=False,
+        tickfont=dict(size=14, weight="bold", color="#0F172A")
     )
 )
-st.plotly_chart(fig_heat, use_container_width=True)
+
+st.plotly_chart(fig_split, use_container_width=True)
 
 # ==============================================================================
 # 7. HOJA DE RUTA PARA JEFATURAS
